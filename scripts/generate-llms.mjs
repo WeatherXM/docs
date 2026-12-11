@@ -100,6 +100,7 @@ const llms = [
   "- WeatherXM Explorer: https://explorer.weatherxm.com/",
   "- WeatherXM Pro & API: https://pro.weatherxm.com/",
   "- FACT (Forecast Accuracy Comparison): https://fact.weatherxm.com/",
+  "- WeatherXM Agent API (x402 pay-per-call weather for AI agents): https://agent.weatherxm.com",
   "- Claim Rewards dApp: https://claim.weatherxm.com/",
   "- Weather station catalog: https://weatherxm.com/stations/",
   "- Data & forecasts: https://weatherxm.com/data/",
