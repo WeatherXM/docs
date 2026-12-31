@@ -11,21 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20.x
           cache: yarn
       - name: Install dependencies
         run: yarn install --immutable
-      - name: Get changed files in the docs folder
-        id: changed-files-specific
-        uses: tj-actions/changed-files@v44
-        with:
-          files: docs/**
-          separator: '\n'
-      - name: Spell check if any file(s) in the docs folder change
-        if: steps.changed-files-specific.outputs.any_changed == 'true'
-        env:
-          ALL_CHANGED_FILES: ${{ steps.changed-files-specific.outputs.all_changed_files }}
+      - name: Spell check changed files in docs/
         run: |
-          printf "$ALL_CHANGED_FILES" | yarn spellcheck-on-pr
+          CHANGED=$(git diff --name-only --diff-filter=ACMRT "origin/${{ github.base_ref }}...HEAD" -- 'docs/**')
+          if [ -n "$CHANGED" ]; then
+            printf '%s
+' "$CHANGED" | yarn spellcheck-on-pr
+          else
+            echo "No changed files in docs/"
+          fi
